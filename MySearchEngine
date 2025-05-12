@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Custom Search Engine</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f7f7f7; }
+        input[type="text"] { width: 300px; padding: 10px; font-size: 16px; }
+        button { padding: 10px 15px; background-color: #4CAF50; color: white; font-size: 16px; cursor: pointer; }
+        .results { margin-top: 20px; }
+        .result-item { background-color: white; padding: 15px; border-radius: 5px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>My Custom Search Engine</h1>
+    <input type="text" id="searchQuery" placeholder="Type your search here">
+    <button onclick="search()">Search</button>
+
+    <div id="results" class="results"></div>
+
+    <script>
+        async function search() {
+            let query = document.getElementById('searchQuery').value;
+            let response = await fetch(`https://api.duckduckgo.com/?q=${query}&format=json`);
+            let data = await response.json();
+
+            let resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = ''; // Clear previous results
+
+            data.RelatedTopics.forEach(item => {
+                let resultItem = document.createElement('div');
+                resultItem.classList.add('result-item');
+                resultItem.innerHTML = `<h3><a href="${item.FirstURL}" target="_blank">${item.Text}</a></h3>`;
+                resultsDiv.appendChild(resultItem);
+            });
+        }
+    </script>
+</body>
+</html>
